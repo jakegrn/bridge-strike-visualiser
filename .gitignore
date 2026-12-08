@@ -1,0 +1,35 @@
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Environment variables / secrets
+.env
+.env.*
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Scraper outputs
+*.csv
+*.xlsx
+
+Large JS files
+
+LAD_MAY_2025_UK_BGC_V2_1.js
+
+# Bloaty MS Office files
+
+*.pptx
+*.docx
+*.xlsx
+
+
+# OS & Editor junk
+.DS_Store
+Thumbs.db
+~$*.docx
+~$*.xlsx
+~$*.pptx

@@ -1,0 +1,60 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36" version="27.2.0">
+  <diagram name="Page-1" id="mCO_0IpzCBe4VggAdw1o">
+    <mxGraphModel dx="1860" dy="1040" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="7u7SG0cVvabjZLkcOzRs-12" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="7u7SG0cVvabjZLkcOzRs-1" target="7u7SG0cVvabjZLkcOzRs-11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="7u7SG0cVvabjZLkcOzRs-1" value="start" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="100" y="40" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="7u7SG0cVvabjZLkcOzRs-8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" target="7u7SG0cVvabjZLkcOzRs-4">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="160" y="320" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="7u7SG0cVvabjZLkcOzRs-9" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="7u7SG0cVvabjZLkcOzRs-4" target="7u7SG0cVvabjZLkcOzRs-7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="7u7SG0cVvabjZLkcOzRs-4" value="Access href link by driver.get(url)" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="100" y="300" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="7u7SG0cVvabjZLkcOzRs-19" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="7u7SG0cVvabjZLkcOzRs-5" target="7u7SG0cVvabjZLkcOzRs-18">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="7u7SG0cVvabjZLkcOzRs-5" value="Retrieve:&lt;div&gt;- Description&lt;/div&gt;&lt;div&gt;- Publisher&lt;/div&gt;&lt;div&gt;- Date published / last updated&lt;/div&gt;&lt;div&gt;- Format (File/API/Pub/Sub)&lt;/div&gt;&lt;div&gt;- Update Frequency&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;If possible also:&lt;/div&gt;&lt;div&gt;- Temporal Granularity&lt;/div&gt;&lt;div&gt;- Geographic Coverage&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="72.5" y="458" width="175" height="165" as="geometry" />
+        </mxCell>
+        <mxCell id="7u7SG0cVvabjZLkcOzRs-10" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="7u7SG0cVvabjZLkcOzRs-7" target="7u7SG0cVvabjZLkcOzRs-5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="7u7SG0cVvabjZLkcOzRs-7" value="wait 1 second for rendering" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="100" y="380" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="7u7SG0cVvabjZLkcOzRs-16" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="7u7SG0cVvabjZLkcOzRs-11" target="7u7SG0cVvabjZLkcOzRs-15">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="7u7SG0cVvabjZLkcOzRs-11" value="Load catalogue page URL&amp;nbsp;" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="120" width="200" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="7u7SG0cVvabjZLkcOzRs-14" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="7u7SG0cVvabjZLkcOzRs-13" target="7u7SG0cVvabjZLkcOzRs-4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="7u7SG0cVvabjZLkcOzRs-13" value="Collect all titles and load each URL then scrape and append all info into lists" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="240" width="240" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="7u7SG0cVvabjZLkcOzRs-17" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="7u7SG0cVvabjZLkcOzRs-15" target="7u7SG0cVvabjZLkcOzRs-13">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="7u7SG0cVvabjZLkcOzRs-15" value="Wait 1 second for rendering" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="90" y="180" width="140" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="7u7SG0cVvabjZLkcOzRs-18" value="Once finished, setup lists in excel columns and paste all information into cells" style="whiteSpace=wrap;html=1;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="70" y="640" width="180" height="60" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
