@@ -70,6 +70,7 @@ for page in range(1, 19): # from pages 1 to 18, as the website has 18 pages of d
 
             soup = BeautifulSoup(driver.page_source, "html.parser")
 
+            title_val = soup.find("h1").text.strip()
 
             #extracting descriptions, publishers, licence types, formats, dates of last update and update frequency since they all have the same class
             
@@ -111,9 +112,7 @@ for page in range(1, 19): # from pages 1 to 18, as the website has 18 pages of d
                                 all_formats.append(format_val)
                             else:
                                 print('Unexpected error')
-                                
                             print(label + ': ' + data_value.text)
-
                         else:
                             print("No data value found")
                         
@@ -128,7 +127,34 @@ for page in range(1, 19): # from pages 1 to 18, as the website has 18 pages of d
             licence_page = url.replace("/overview", "/termsAndConditions")
             licence_header = soup.find("h2", string="Licence type")
             licence_val = licence_header.find_next_sibling("div")
-            all_licenceTypes.append(data_value.text.strip())
+            all_licenceTypes.append(licence_val.text.strip())
+
+            # special case: extracting data product name since it is not in the same format as the other data            
+
+            fieldnames = ['Dataset name', 'URL', 'Description', 'Data creator', 'Data source last updated', 'Update frequency', 'Tags', 'Themes', 'Temporal granularity', 'Date range', 'Location format', 'Geographical coverage','Licence type', 'Format type']
+
+            with open("RDM.csv", "w", newline="", encoding="utf-8") as file:
+                writer = csv.writer(file)
+                write.writeheader()
+
+                row = {
+                    "Data Product Name": title_val if title_val else "N/A",
+                    "URL": url,
+                    "Description": desc_val if desc_val else "N/A",
+                    "Data Creator": pub_val if pub_val else "N/A",
+                    "Data Source Last Updated": last_updated_val if last_updated_val else "N/A",
+                    "Update Frequency": update_freq_val if update_freq_val else "N/A",
+                    "Tags": tags_val if tags_val else "N/A",
+                    "Themes": themes_val if themes_val else "N/A",
+                    "Temporal Granularity": temp_val if temp_val else "N/A",
+                    "Date Range": date_val if date_val else "N/A",
+                    "Location Format": geo_val if geo_val else "N/A",
+                    "Geographical Coverage": geo_val if geo_val else "N/A",
+                    "Licence Type": licence_val.text.strip() if licence_val else "N/A",
+                    "Format Type": format_val if format_val else "N/A"
+                }
+
+                writer.writerow(row)
 
             # resetting soup object to the original page to extract format type
             
@@ -137,7 +163,7 @@ for page in range(1, 19): # from pages 1 to 18, as the website has 18 pages of d
 
 driver.close()
 
-all_data = []
+""" all_data = []
 all_data.extend([all_titles, all_urls, all_descriptions, all_publishers, all_licenceTypes, all_formats, all_lastUpdated, all_updateFreq, all_tags, all_themes, all_tempGran, all_dateRange, all_locFormat, all_geoCoverage])
 print(all_data)
 
@@ -155,7 +181,7 @@ with open('RDM.csv', 'w', newline='') as file:
 
     writer.writerow(['Dataset name', 'URL', 'Description', 'Data creator', 'Data source last updated', 'Update frequency', 'Tags', 'Themes', 'Temporal granularity', 'Date range', 'Location format', 'Geographical coverage','Licence type', 'Format type'])
     writer.writerows(all_lists)
-    
+     """
 
 
 
