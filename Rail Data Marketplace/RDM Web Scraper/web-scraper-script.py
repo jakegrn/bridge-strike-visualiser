@@ -80,27 +80,35 @@ for page in range(1, 19): # from pages 1 to 18, as the website has 18 pages of d
 
                         if data_value:
                             if label == column_list[0]:
-                                all_descriptions.append(data_value.text)
+                                desc_val = data_value.text.strip()
+                                all_descriptions.append(desc_val)
                             elif label == column_list[1]:
-                                all_publishers.append(data_value.text)
+                                pub_val = data_value.text.strip()
+                                all_publishers.append(pub_val)
                             elif label == column_list[2]:
-                                all_lastUpdated.append(data_value.text)
+                                last_updated_val = data_value.text.strip()
+                                all_lastUpdated.append(last_updated_val)
                             elif label == column_list[3]:
-                                all_updateFreq.append(data_value.text)
+                                update_freq_val = data_value.text.strip()
+                                all_updateFreq.append(update_freq_val)
                             elif label == column_list[4]:
-                                all_tags.append(data_value.text)
+                                tags_val = data_value.text.strip()
+                                all_tags.append(tags_val)
                             elif label == column_list[5]:
-                                all_themes.append(data_value.text)
+                                themes_val = data_value.text.strip()
+                                all_themes.append(themes_val)
                             elif label == column_list[6]:
-                                all_tempGran.append(data_value.text)
+                                temp_val = data_value.text.strip()
+                                all_tempGran.append(temp_val)
                             elif label == column_list[7]:
-                                all_dateRange.append(data_value.text)
+                                date_val = data_value.text.strip()
+                                all_dateRange.append(date_val)
                             elif label == column_list[8]:
-                                all_locFormat.append(data_value.text)
+                                geo_val = data_value.text.strip()
+                                all_geoCoverage.append(geo_val)
                             elif label == column_list[9]:
-                                all_geoCoverage.append(data_value.text)
-                            elif label == column_list[10]:
-                                all_formats.append(data_value.text)
+                                format_val = data_value.text.strip()
+                                all_formats.append(format_val)
                             else:
                                 print('Unexpected error')
                                 
@@ -119,7 +127,7 @@ for page in range(1, 19): # from pages 1 to 18, as the website has 18 pages of d
 
             licence_page = url.replace("/overview", "/termsAndConditions")
             licence_header = soup.find("h2", string="Licence type")
-            data_value = licence_header.find_next_sibling("div")
+            licence_val = licence_header.find_next_sibling("div")
             all_licenceTypes.append(data_value.text.strip())
 
             # resetting soup object to the original page to extract format type
