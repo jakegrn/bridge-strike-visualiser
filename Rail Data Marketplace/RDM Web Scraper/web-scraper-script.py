@@ -20,7 +20,7 @@ options.add_argument("--headless")
 driver = webdriver.Chrome(service=Service(ChromeDriverManager().install()), options=options)
 
 #because of driver install, no need to manually setup chrome driver
-column_list = ['Description', 'Data creator', 'Data source last updated', 'Update frequency', 'Tags', 'Themes', 'Temporal granularity', 'Date range', 'Location format', 'Geographical coverage']
+column_list = ['Description', 'Data creator', 'Data source last updated', 'Update frequency', 'Tags', 'Themes', 'Temporal granularity', 'Date range', 'Location format', 'Geographical coverage', 'Format type']
 
 all_titles = []
 all_urls = []
@@ -37,7 +37,7 @@ all_dateRange = []
 all_locFormat = []
 all_geoCoverage = []
 
-for page in range(1, 19):
+for page in range(1, 19): # from pages 1 to 18, as the website has 18 pages of data products
 
     pageUrl = f"https://raildata.org.uk/dataProducts?page={page}"
     print(f"Fetching page {page}...")
@@ -58,6 +58,8 @@ for page in range(1, 19):
     for element in title_elements:
         url_tail = element.get('href')
         url = 'https://raildata.org.uk' + url_tail
+
+        # hardcoded url to skip for some reason
         if url == 'https://raildata.org.uk/dataProduct/P-cdfe8bf7-1b8c-46f3-9843-7733b763fb4f/overview':
             continue
         else:
@@ -73,30 +75,10 @@ for page in range(1, 19):
             
             # Loading up source overview url
             for label in column_list:
-                # label_div = soup.find("h3", string=label)
-                label_div = soup.find(string=label)
-                #printing None
-                #validating if column label exists in web page
-                
-                if label_div:
+                data_value = get_content_from_label(label)
+                        # inefficient way to check if data_value exists, but it works for now
 
-                    # This heading lives inside a 'parent' div that has the class mantine-Grid-col
-
-                    parent_col = label_div.find_parent("div")
-                    #, class_="mantine-Grid-col"
-                    
-                    # Then we find the 'sibling' (next div that lies underneath another div
-                    # of that parent div so that we can extract the text from where the data class is
-
-                    sibling_col = parent_col.find_next_sibling("div")
-                    
-                    # validating if sibling column exists
-                    
-                    if sibling_col:
-                        data_value = sibling_col.find("div", class_="mantine-Text-root mantine-qhtyrp")
-                        
                         if data_value:
-
                             if label == column_list[0]:
                                 all_descriptions.append(data_value.text)
                             elif label == column_list[1]:
@@ -117,6 +99,8 @@ for page in range(1, 19):
                                 all_locFormat.append(data_value.text)
                             elif label == column_list[9]:
                                 all_geoCoverage.append(data_value.text)
+                            elif label == column_list[10]:
+                                all_formats.append(data_value.text)
                             else:
                                 print('Unexpected error')
                                 
@@ -131,22 +115,14 @@ for page in range(1, 19):
                 else:
                     print("No label div found")
 
-            #extracting licence types
+            # special case: extracting licence type and format type since they require different web links and formats than the other data
 
-            licence_label = soup.find(class_="mantine-Text-root mantine-qhtyrp", string = "Licence type")
-            licence_element = licence_label.find_next_sibling("div")
-            all_licenceTypes.append(licence_element.text.strip())
-            print("Licence type: " + licence_element.text.strip())
+            licence_page = url.replace("/overview", "/termsAndConditions")
+            licence_header = soup.find("h2", string="Licence type")
+            data_value = licence_header.find_next_sibling("div")
+            all_licenceTypes.append(data_value.text.strip())
 
-            # extracting formatting types
-            
-            format_element = soup.find(class_="mantine-h9iq4m mantine-Badge-inner")
-            all_formats.append(format_element.text.strip())
-            print("Format type: " + format_element.text.strip())
-
-            title_element = soup.find("h1", class_="mantine-Text-root mantine-Title-root mantine-rsfymr")
-            title = title_element.text.strip()
-            all_titles.append(title)
+            # resetting soup object to the original page to extract format type
             
             driver.get(pageUrl)
             time.sleep(1)
@@ -187,6 +163,19 @@ with open('RDM.csv', 'w', newline='') as file:
         </span>
         </a>
 '''
+
+def get_content_from_label(label):
+    label_div = soup.find(string=label)
+    if label_div:
+        parent_col = label_div.find_parent("div")
+        sibling_col = parent_col.find_next_sibling("div")
+        if sibling_col:
+            # keep looking for the next child div until we find one that contains the string
+            data_value = sibling_col.find("div")
+            if data_value:
+                return data_value.text.strip()
+    return None
+
         
 ##        print(element)
 ##
