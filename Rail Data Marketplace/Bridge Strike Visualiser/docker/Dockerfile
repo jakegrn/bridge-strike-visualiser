@@ -8,16 +8,15 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     ca-certificates \
     curl \
     git \
-    build essential \
+    build-essential \
     libsqlite3-dev \
     zlib1g-dev \
     osmium-tool \
     && rm -rf /var/lib/apt/lists/*
-
+ 
 # build tippecanoe (Felt fork, supports direct .pmtiles output)
-RUN git clone --depth 1 https://github.com/felt/tippecanoe.git
-/tmp/tippecanoe \
-    && make -C /tmp/tippecanoe -j$(nproc) \
+RUN git clone --depth 1 https://github.com/felt/tippecanoe.git /tmp/tippecanoe \
+    && make -C /tmp/tippecanoe -j"$(nproc)" \
     && make -C /tmp/tippecanoe install \
     && rm -rf /tmp/tippecanoe
 
@@ -27,5 +26,5 @@ RUN curl -fsSL "https://github.com/protomaps/go-pmtiles/releases/download/v${PMT
     | tar -xz -C /usr/local/bin pmtiles
 
 
-// Set the working directory
+# Set the working directory
 WORKDIR /work
